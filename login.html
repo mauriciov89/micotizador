@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Cotizador de Seguros</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-blue: #002c55;
+            --secondary-blue: #025B93;
+            --light-gray-blue: #c6d7e4;
+            --orange-accent: #f36a10;
+            --text-gray: #4a5568;
+            --bg-gray: #f2f5f9;
+            --dark-background-card: #002c55;
+            --input-border-color: #025B93;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--light-gray-blue) 0%, #a8c0d9 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 1rem;
+        }
+        .login-container {
+            background-color: var(--dark-background-card);
+            border-radius: 1.5rem;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+            width: 100%;
+            max-width: 420px;
+            padding: 3.5rem 2.5rem 2.5rem 2.5rem;
+            position: relative;
+            text-align: center;
+        }
+        .profile-icon-wrapper {
+            background-color: var(--secondary-blue);
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: absolute;
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border: 5px solid white;
+        }
+        .profile-icon {
+            color: white;
+            font-size: 3rem;
+        }
+        .input-group {
+            position: relative;
+            margin-bottom: 1.5rem;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 0.8rem 1rem 0.8rem 3rem;
+            border: 1px solid var(--input-border-color);
+            border-radius: 0.5rem;
+            background-color: white;
+            color: var(--text-gray);
+            font-size: 1rem;
+        }
+        .input-group .icon {
+            position: absolute;
+            left: 1rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary-blue);
+        }
+        .input-group input:focus {
+            outline: none;
+            border-color: var(--orange-accent);
+            box-shadow: 0 0 0 3px rgba(243, 106, 16, 0.2);
+        }
+        .login-button {
+            background-color: var(--secondary-blue);
+            color: white;
+            padding: 0.9rem 1.5rem;
+            border-radius: 0.5rem;
+            font-weight: 600;
+            font-size: 1.1rem;
+            width: 100%;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+        .login-button:hover {
+            background-color: var(--orange-accent);
+        }
+        .remember-forgot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 0.5rem;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+        .remember-forgot a {
+            color: var(--light-gray-blue);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        .remember-forgot a:hover {
+            color: var(--orange-accent);
+        }
+        .remember-me {
+            display: flex;
+            align-items: center;
+            color: var(--light-gray-blue);
+        }
+        .remember-me input[type="checkbox"] {
+            margin-right: 0.5rem;
+            accent-color: var(--orange-accent);
+        }
+        .google-login-button {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 0.75rem 1.5rem;
+            background-color: white;
+            color: var(--text-gray);
+            border: 1px solid #ccc;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+        }
+        .google-login-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .google-login-button img {
+            width: 24px;
+            height: 24px;
+            margin-right: 1rem;
+        }
+        .error-message {
+            color: red;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="profile-icon-wrapper">
+            <i class="fas fa-user profile-icon"></i>
+        </div>
+        
+        <h2 class="text-3xl font-bold text-white mb-6 pt-4">Inicio de Sesión</h2>
+        
+        <button id="google-login-btn" class="google-login-button mb-8">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google icon">
+            Iniciar sesión con Google
+        </button>
+        
+        <div id="error-message" class="error-message hidden"></div>
+        
+        <div class="input-group">
+            <i class="fas fa-user icon"></i>
+            <input type="text" placeholder="Usuario" aria-label="Usuario">
+        </div>
+        
+        <div class="input-group">
+            <i class="fas fa-lock icon"></i>
+            <input type="password" placeholder="Contraseña" aria-label="Contraseña">
+        </div>
+        
+        <div class="remember-forgot">
+            <label class="remember-me">
+                <input type="checkbox"> Recordarme
+            </label>
+            <a href="#">¿Olvidaste tu contraseña?</a>
+        </div>
+        
+        <button type="submit" class="login-button">INICIAR SESIÓN</button>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        // Configuración de Firebase (reemplaza con tu propia configuración)
+        const firebaseConfig = {
+            apiKey: "AIzaSyDtaTADtibh1y-bbWCXVgY4akDZDoRV98Q",
+            authDomain: "cotizador-auto-grupomauricio.firebaseapp.com",
+            projectId: "cotizador-auto-grupomauricio",
+            storageBucket: "cotizador-auto-grupomauricio.firebasestorage.app",
+            messagingSenderId: "260731486696",
+            appId: "1:260731486696:web:b8dc1fbab4325600d0245d"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        const googleLoginBtn = document.getElementById('google-login-btn');
+        const errorMessageDiv = document.getElementById('error-message');
+
+        googleLoginBtn.addEventListener('click', () => {
+            const provider = new GoogleAuthProvider();
+            signInWithPopup(auth, provider)
+                .then(async (result) => {
+                    const user = result.user;
+                    const userEmail = user.email;
+
+                    const authorizedEmailsRef = collection(db, "usuarios_autorizados");
+                    const q = query(authorizedEmailsRef, where("email", "==", userEmail));
+                    const querySnapshot = await getDocs(q);
+
+                    if (querySnapshot.empty) {
+                        // Email no autorizado, cerrar sesión
+                        await auth.signOut();
+                        errorMessageDiv.textContent = "Tu correo electrónico no está autorizado para acceder.";
+                        errorMessageDiv.classList.remove('hidden');
+                    } else {
+                        // Email autorizado, redirigir al cotizador
+                        window.location.href = "index.html";
+                    }
+                })
+                .catch((error) => {
+                    console.error("Error de autenticación:", error);
+                    errorMessageDiv.textContent = "Ocurrió un error al intentar iniciar sesión.";
+                    errorMessageDiv.classList.remove('hidden');
+                });
+        });
+    </script>
+</body>
+</html>
